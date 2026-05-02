@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#0f172a;
+  color:white;
+}
+
+/* LOGIN */
+#loginBox{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+input{
+  padding:10px;
+  margin:10px;
+  width:250px;
+  border:none;
+  border-radius:8px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#facc15;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* DASHBOARD */
+#dashboard{
+  display:none;
+}
+
+.sidebar{
+  width:220px;
+  height:100vh;
+  position:fixed;
+  background:#020617;
+  padding:20px;
+}
+
+.sidebar h2{
+  color:#facc15;
+}
+
+.sidebar button{
+  display:block;
+  width:100%;
+  margin:10px 0;
+}
+
+.main{
+  margin-left:240px;
+  padding:20px;
+}
+
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.item{
+  background:#334155;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+<h2>Admin Login</h2>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div class="sidebar">
+<h2>Admin</h2>
+<button onclick="show('about')">About</button>
+<button onclick="show('apps')">Apps</button>
+<button onclick="show('videos')">Videos</button>
+<button onclick="show('songs')">Songs</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+<!-- ABOUT -->
+<div id="about" class="card">
+<h3>Edit About</h3>
+<textarea id="aboutText" style="width:100%;height:100px;"></textarea>
+<button onclick="saveAbout()">Save</button>
+</div>
+
+<!-- APPS -->
+<div id="apps" class="card" style="display:none;">
+<h3>Manage Apps</h3>
+
+<input type="text" id="appName" placeholder="App Name">
+<input type="text" id="appUrl" placeholder="Download Link">
+<button onclick="addApp()">Add App</button>
+
+<div id="appList"></div>
+</div>
+
+<!-- VIDEOS -->
+<div id="videos" class="card" style="display:none;">
+<h3>Manage Videos</h3>
+
+<input type="text" id="videoUrl" placeholder="Video Link">
+<button onclick="addVideo()">Add Video</button>
+
+<div id="videoList"></div>
+</div>
+
+<!-- SONGS -->
+<div id="songs" class="card" style="display:none;">
+<h3>Manage Songs</h3>
+
+<input type="text" id="songUrl" placeholder="Song Link">
+<button onclick="addSong()">Add Song</button>
+
+<div id="songList"></div>
+</div>
+
+</div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+   apiKey: "AIzaSyCK7RV0R9xpjddZ7dlWAVX7oDE40WszK8c",
+  authDomain: "monika-portfolio-a712d.firebaseapp.com",
+  projectId: "monika-portfolio-a712d",
+  storageBucket: "monika-portfolio-a712d.firebasestorage.app"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* LOGIN */
+window.login = async () => {
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+  }catch{
+    alert("Login failed");
+  }
+};
+
+window.logout = () => {
+  signOut(auth);
+  location.reload();
+};
+
+/* NAVIGATION */
+window.show = (id)=>{
+  ["about","apps","videos","songs"].forEach(sec=>{
+    document.getElementById(sec).style.display="none";
+  });
+  document.getElementById(id).style.display="block";
+};
+
+/* ABOUT */
+window.saveAbout = async ()=>{
+  let text = document.getElementById("aboutText").value;
+  await setDoc(doc(db,"content","about"),{text});
+  alert("Saved");
+};
+
+/* APPS */
+window.addApp = async ()=>{
+  let name = appName.value;
+  let url = appUrl.value;
+  await addDoc(collection(db,"apps"),{name,url});
+};
+
+onSnapshot(collection(db,"apps"), snap=>{
+  appList.innerHTML="";
+  snap.forEach(d=>{
+    appList.innerHTML += `
+      <div class="item">
+        ${d.data().name}
+        <button onclick="deleteApp('${d.id}')">X</button>
+      </div>`;
+  });
+});
+
+window.deleteApp = async (id)=>{
+  await deleteDoc(doc(db,"apps",id));
+};
+
+/* VIDEOS */
+window.addVideo = async ()=>{
+  await addDoc(collection(db,"videos"),{url:videoUrl.value});
+};
+
+onSnapshot(collection(db,"videos"), snap=>{
+  videoList.innerHTML="";
+  snap.forEach(d=>{
+    videoList.innerHTML += `
+      <div class="item">
+        Video
+        <button onclick="deleteVideo('${d.id}')">X</button>
+      </div>`;
+  });
+});
+
+window.deleteVideo = async (id)=>{
+  await deleteDoc(doc(db,"videos",id));
+};
+
+/* SONGS */
+window.addSong = async ()=>{
+  await addDoc(collection(db,"songs"),{url:songUrl.value});
+};
+
+onSnapshot(collection(db,"songs"), snap=>{
+  songList.innerHTML="";
+  snap.forEach(d=>{
+    songList.innerHTML += `
+      <div class="item">
+        Song
+        <button onclick="deleteSong('${d.id}')">X</button>
+      </div>`;
+  });
+});
+
+window.deleteSong = async (id)=>{
+  await deleteDoc(doc(db,"songs",id));
+};
+
+</script>
+
+</body>
+</html>

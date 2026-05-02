@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monika M Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif;background:#111;color:#fff;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+#particles-js{position:fixed;width:100%;height:100%;z-index:-1;}
+
+section{min-height:100vh;padding:50px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:1s;}
+section.visible{opacity:1;}
+
+#intro h1{font-family:'Playfair Display';font-size:5rem;color:gold;text-shadow:2px 2px 10px #ffcc00;animation:glow 2s infinite alternate;}
+#intro p{font-size:2rem;color:#ffd700;margin-top:20px;}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ffd700;}
+to{text-shadow:0 0 30px #fff;}
+}
+
+#about{max-width:800px;text-align:center;line-height:2;}
+#about h2{color:gold;font-size:3rem;margin-bottom:20px;}
+
+.carousel{display:flex;overflow-x:auto;gap:20px;padding:20px;}
+.carousel-item{min-width:300px;border:2px solid gold;border-radius:15px;padding:15px;background:rgba(255,215,0,0.05);}
+video,audio{width:100%;border-radius:10px;margin-top:10px;}
+
+.skills-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;font-size:2rem;margin-top:20px;}
+.skills-icons span{background:rgba(255,215,0,0.1);padding:15px;border-radius:50%;}
+
+.btn{padding:10px 20px;background:gold;color:#111;border:none;border-radius:10px;margin:10px;cursor:pointer;}
+
+section h2{color:gold;font-size:3rem;margin-bottom:20px;}
+/* SIDE MENU */
+#menuBtn{position:fixed;top:20px;left:20px;font-size:2rem;color:gold;cursor:pointer;z-index:1000;}
+#sideMenu{position:fixed;left:-200px;top:0;width:200px;height:100%;background:black;padding:20px;transition:0.3s;}
+#sideMenu a{display:block;color:gold;margin:15px 0;}
+</style>
+</head>
+
+<body>
+
+<div id="menuBtn">☰</div>
+<div id="sideMenu">
+<a href="#about">About</a>
+<a href="#apps">Apps</a>
+<a href="#videos">Videos</a>
+<a href="#songs">Songs</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div id="particles-js"></div>
+
+<section id="intro" class="visible">
+<h1>ನಮಸ್ತೆ 🙏</h1>
+<p>Welcome to Monika M's Workspace</p>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<p id="aboutTextDisplay">Loading...</p>
+</section>
+
+<!-- APPS -->
+<section id="apps">
+<h2>My Application</h2>
+
+<div id="appsContainer"></div>
+
+<p>
+<img src="livesmart.png" width="90"
+style="vertical-align: middle; margin-right:12px>
+<strong>Live-Smart App</strong>
+</p>
+
+<a href="https://ai-translator-app-yovkiuqmdroeksrr56kuk6.streamlit.app" class="btn">
+Open AI Translator App
+</a>
+
+</section>
+
+<section id="videos">
+<h2>Videos</h2>
+<div class="carousel"></div>
+</section>
+
+<section id="songs">
+<h2>Songs</h2>
+<div class="carousel"></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills-icons">
+<span title="Python">🐍</span>
+      <span title="Streamlit">🌐</span>
+      <span title="GitHub">🚀</span>
+      <span title="ElevenLabs">🎙️</span>
+      <span title="GravityWrite">📝</span>
+      <span title="Render">☁️</span>
+      <span title="Hailuo">🤖</span>
+      <span title="Canva">🎨</span>
+      <span title="RunwayML">🎬</span>
+      <span title="TinyHost">🏠</span>
+      <span title="WebIntoApp">📱</span>
+      <span title="Suno AI">🎶</span>
+      <span title="Clipchamp">🎬</span>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<p>Email: monikamanjunath9452@gmail.com</p>
+<p>Phone: 8088611699</p>
+<p>Location: Bangalore</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<a href="portfolio.pdf" download> class="btn" 📥 Download Portfolio </a>
+
+<script>
+particlesJS('particles-js',{
+particles:{number:{value:80},color:{value:"#FFD700"},size:{value:3},move:{speed:1}}
+});
+
+menuBtn.onclick=()=>{sideMenu.style.left=(sideMenu.style.left=="0px")?"-200px":"0px";};
+
+setTimeout(()=>{document.getElementById("about").scrollIntoView({behavior:"smooth"});},3000);
+
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+sections.forEach(sec=>{
+if(window.scrollY+window.innerHeight>sec.offsetTop+100){
+sec.classList.add('visible');
+}
+});
+});
+</script>
+
+<!-- 🔥 FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCK7RV0R9xpjddZ7dlWAVX7oDE40WszK8c",
+  authDomain: "monika-portfolio-a712d.firebaseapp.com",
+  projectId: "monika-portfolio-a712d",
+  storageBucket: "monika-portfolio-a712d.firebasestorage.app"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ABOUT
+onSnapshot(collection(db, "content"), (snapshot) => {
+  snapshot.forEach(doc => {
+    if(doc.id === "about"){
+      document.getElementById("aboutTextDisplay").innerText = doc.data().text;
+    }
+  });
+});
+
+// VIDEOS
+onSnapshot(collection(db, "videos"), (snapshot) => {
+  const container = document.querySelector("#videos .carousel");
+  container.innerHTML = "";
+  snapshot.forEach(doc => {
+    container.innerHTML += `<div class="carousel-item"><video controls src="${doc.data().url}"></video></div>`;
+  });
+});
+
+// SONGS
+onSnapshot(collection(db, "songs"), (snapshot) => {
+  const container = document.querySelector("#songs .carousel");
+  container.innerHTML = "";
+  snapshot.forEach(doc => {
+    container.innerHTML += `<div class="carousel-item"><audio controls src="${doc.data().url}"></audio></div>`;
+  });
+});
+
+// APPS
+onSnapshot(collection(db, "apps"), (snapshot) => {
+  const container = document.getElementById("appsContainer");
+  container.innerHTML = "";
+
+  snapshot.forEach(doc => {
+    const data = doc.data();
+
+    const div = document.createElement("div");
+    div.style.border = "2px solid gold";
+    div.style.padding = "20px";
+    div.style.margin = "15px";
+    div.style.borderRadius = "15px";
+    div.style.textAlign = "center";
+    div.style.background = "rgba(255,215,0,0.05)";
+
+    div.innerHTML = `
+      <h3 style="color:gold;margin-bottom:15px;">${data.name}</h3>
+      <a href="${data.url}" target="_blank" class="btn"
+      style="display:inline-block; margin-top:10px;">
+
+        Download App
+      </a>
+    `;
+
+    container.appendChild(div);
+  });
+});
+
+</script>
+
+</body>
+</html>
